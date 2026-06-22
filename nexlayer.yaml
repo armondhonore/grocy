@@ -1,0 +1,16 @@
+application:
+  name: grocy
+  pods:
+  - name: app
+    image: linuxserver/grocy:latest
+    path: /
+    servicePorts:
+    - 80
+    vars:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "UTC"
+    volumes:
+    - name: grocy-config
+      mountPath: /config
+      size: 5Gi
